@@ -1,0 +1,223 @@
+# Output of: python -m unittest -v test_cases   (run 1: BEFORE the fixes, app.py of sprint 2)
+test_TC_01_create_task_with_title_and_description (test_cases.TestCreateAndValidation.test_TC_01_create_task_with_title_and_description)
+TC-01: ایجاد وظیفه با عنوان و توضیحات معتبر (EP) ... ok
+test_TC_02_create_task_with_title_only (test_cases.TestCreateAndValidation.test_TC_02_create_task_with_title_only)
+TC-02: ایجاد وظیفه فقط با عنوان؛ توضیحات اختیاری خالی (EP) ... ok
+test_TC_03_title_length_1_accepted (test_cases.TestCreateAndValidation.test_TC_03_title_length_1_accepted)
+TC-03: عنوان با ۱ نویسه، حداقل طول مجاز (BVA) ... ok
+test_TC_04_title_length_100_accepted (test_cases.TestCreateAndValidation.test_TC_04_title_length_100_accepted)
+TC-04: عنوان با ۱۰۰ نویسه، حداکثر طول مجاز (BVA) ... ok
+test_TC_05_title_length_101_rejected (test_cases.TestCreateAndValidation.test_TC_05_title_length_101_rejected)
+TC-05: عنوان با ۱۰۱ نویسه، یک واحد بیش از حداکثر (BVA) ... ok
+test_TC_06_empty_title_rejected (test_cases.TestCreateAndValidation.test_TC_06_empty_title_rejected)
+TC-06: عنوان خالی با ۰ نویسه، یک واحد کمتر از حداقل (BVA) ... ok
+test_TC_07_whitespace_only_title_rejected (test_cases.TestCreateAndValidation.test_TC_07_whitespace_only_title_rejected)
+TC-07: عنوان فقط شامل فاصله (EP کلاس نامعتبر) ... ok
+test_TC_08_symbols_only_title_rejected (test_cases.TestCreateAndValidation.test_TC_08_symbols_only_title_rejected)
+TC-08: عنوان فقط شامل علامت‌ها و بدون حرف یا عدد (EP کلاس نامعتبر) ... ok
+test_TC_09_description_length_500_accepted (test_cases.TestCreateAndValidation.test_TC_09_description_length_500_accepted)
+TC-09: توضیحات با ۵۰۰ نویسه، حداکثر طول مجاز (BVA) ... ok
+test_TC_10_description_length_501_rejected (test_cases.TestCreateAndValidation.test_TC_10_description_length_501_rejected)
+TC-10: توضیحات با ۵۰۱ نویسه، یک واحد بیش از حداکثر (BVA) ... ok
+test_TC_24_html_and_sql_input_stored_as_plain_text (test_cases.TestCreateAndValidation.test_TC_24_html_and_sql_input_stored_as_plain_text)
+TC-24: ورودی HTML و SQL به‌صورت متن ساده ذخیره و نمایش داده می‌شود (EP) ... ok
+test_TC_26_control_character_in_title_rejected (test_cases.TestCreateAndValidation.test_TC_26_control_character_in_title_rejected)
+TC-26: عنوان یا توضیحات حاوی نویسه‌ی کنترلی (NUL یا خط جدید در عنوان) (EP کلاس نامعتبر) ... FAIL
+test_TC_29_multiline_description_accepted (test_cases.TestCreateAndValidation.test_TC_29_multiline_description_accepted)
+TC-29: توضیحات چندخطی (خط جدید مجاز است) ذخیره می‌شود (EP کلاس معتبر) ... ok
+test_TC_13_edit_valid (test_cases.TestEditToggleDelete.test_TC_13_edit_valid)
+TC-13: ویرایش عنوان و توضیحات با مقدار معتبر؛ شناسه، وضعیت و زمان ایجاد ثابت می‌ماند (EP) ... ok
+test_TC_14_edit_with_empty_title_rejected (test_cases.TestEditToggleDelete.test_TC_14_edit_with_empty_title_rejected)
+TC-14: ویرایش با عنوان خالی رد می‌شود و داده‌ی قبلی ذخیره می‌ماند (EP کلاس نامعتبر) ... ok
+test_TC_15_edit_title_length_101_rejected (test_cases.TestEditToggleDelete.test_TC_15_edit_title_length_101_rejected)
+TC-15: ویرایش با عنوان ۱۰۱ نویسه رد می‌شود (BVA) ... ok
+test_TC_16_toggle_pending_to_done (test_cases.TestEditToggleDelete.test_TC_16_toggle_pending_to_done)
+TC-16: تغییر وضعیت از «انجام‌نشده» به «انجام‌شده» (EP) ... ok
+test_TC_17_toggle_done_to_pending (test_cases.TestEditToggleDelete.test_TC_17_toggle_done_to_pending)
+TC-17: تغییر وضعیت بازگشتی از «انجام‌شده» به «انجام‌نشده» (EP) ... ok
+test_TC_18_delete_existing_task (test_cases.TestEditToggleDelete.test_TC_18_delete_existing_task)
+TC-18: حذف وظیفه‌ی موجود؛ سایر وظایف دست‌نخورده می‌مانند (EP) ... ok
+test_TC_20_delete_with_get_not_allowed (test_cases.TestEditToggleDelete.test_TC_20_delete_with_get_not_allowed)
+TC-20: حذف با روش GET مجاز نیست (EP کلاس روش نامعتبر) ... ok
+test_TC_19_operations_on_missing_task (test_cases.TestInvalidOperations.test_TC_19_operations_on_missing_task)
+TC-19: ویرایش، تغییر وضعیت و حذف وظیفه‌ی ناموجود (شناسه ۹۹۹) (EP) ... ok
+test_TC_21_id_boundaries_zero_and_max (test_cases.TestInvalidOperations.test_TC_21_id_boundaries_zero_and_max)
+TC-21: شناسه‌های حدی ۰ و بزرگ‌ترین عدد قابل‌ذخیره در SQLite (BVA) ... ok
+test_TC_22_id_beyond_database_range (test_cases.TestInvalidOperations.test_TC_22_id_beyond_database_range)
+TC-22: شناسه‌ی بزرگ‌تر از بازه‌ی SQLite (۲^۶۳) نباید خطای سرور بدهد (BVA) ... [2026-12-12 09:34:21,730] ERROR in app: Exception on /edit/9223372036854775808 [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/base/app.py", line 121, in edit
+    task = get_task_or_404(task_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/base/app.py", line 64, in get_task_or_404
+    task = get_db().execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: Python int too large to convert to SQLite INTEGER
+[2026-12-12 09:34:21,732] ERROR in app: Exception on /edit/9223372036854775808 [POST]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/base/app.py", line 121, in edit
+    task = get_task_or_404(task_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/base/app.py", line 64, in get_task_or_404
+    task = get_db().execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: Python int too large to convert to SQLite INTEGER
+[2026-12-12 09:34:21,733] ERROR in app: Exception on /toggle/9223372036854775808 [POST]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/base/app.py", line 154, in toggle
+    get_task_or_404(task_id)
+  File "/home/claude/work/base/app.py", line 64, in get_task_or_404
+    task = get_db().execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: Python int too large to convert to SQLite INTEGER
+[2026-12-12 09:34:21,735] ERROR in app: Exception on /delete/9223372036854775808 [POST]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/base/app.py", line 167, in delete
+    get_task_or_404(task_id)
+  File "/home/claude/work/base/app.py", line 64, in get_task_or_404
+    task = get_db().execute("SELECT * FROM tasks WHERE id = ?", (task_id,)).fetchone()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: Python int too large to convert to SQLite INTEGER
+FAIL
+test_TC_25_unknown_url_has_correct_message (test_cases.TestInvalidOperations.test_TC_25_unknown_url_has_correct_message)
+TC-25: آدرس ناموجود پیام «صفحه پیدا نشد» می‌دهد، نه پیام وظیفه (EP) ... FAIL
+test_TC_27_debug_mode_off_by_default (test_cases.TestInvalidOperations.test_TC_27_debug_mode_off_by_default)
+TC-27: اجرای مستقیم برنامه، حالت debug را به‌طور پیش‌فرض فعال نمی‌کند (EP) ... FAIL
+test_TC_28_unexpected_error_shows_persian_page (test_cases.TestInvalidOperations.test_TC_28_unexpected_error_shows_persian_page)
+TC-28: خطای غیرمنتظره‌ی سرور، صفحه‌ی خطای فارسی نشان می‌دهد (EP) ... [2026-12-12 09:34:21,754] ERROR in app: Exception on / [GET]
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/flask/app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/base/app.py", line 90, in index
+    return render_template("index.html", tasks=all_tasks(), error=None, form={})
+                                               ^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1193, in _execute_mock_call
+    raise effect
+RuntimeError: boom
+FAIL
+test_TC_23_changes_survive_restart (test_cases.TestPersistence.test_TC_23_changes_survive_restart)
+TC-23: ماندگاری ایجاد، ویرایش، تغییر وضعیت و حذف پس از اجرای مجدد برنامه (EP) ... ok
+test_TC_11_view_empty_list (test_cases.TestView.test_TC_11_view_empty_list)
+TC-11: نمایش فهرست وقتی هیچ وظیفه‌ای ثبت نشده (EP حالت خالی) ... ok
+test_TC_12_view_several_tasks_newest_first (test_cases.TestView.test_TC_12_view_several_tasks_newest_first)
+TC-12: نمایش چند وظیفه؛ جدیدترین بالا، همراه وضعیت و زمان (EP حالت غیرخالی) ... ok
+
+======================================================================
+FAIL: test_TC_26_control_character_in_title_rejected (test_cases.TestCreateAndValidation.test_TC_26_control_character_in_title_rejected)
+TC-26: عنوان یا توضیحات حاوی نویسه‌ی کنترلی (NUL یا خط جدید در عنوان) (EP کلاس نامعتبر)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/base/test_cases.py", line 129, in test_TC_26_control_character_in_title_rejected
+    self.assertEqual(self.add(bad).status_code, 400, repr(bad))
+AssertionError: 302 != 400 : 'ab\x00cd'
+
+======================================================================
+FAIL: test_TC_22_id_beyond_database_range (test_cases.TestInvalidOperations.test_TC_22_id_beyond_database_range)
+TC-22: شناسه‌ی بزرگ‌تر از بازه‌ی SQLite (۲^۶۳) نباید خطای سرور بدهد (BVA)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/base/test_cases.py", line 249, in test_TC_22_id_beyond_database_range
+    self.check_missing(BIG)
+  File "/home/claude/work/base/test_cases.py", line 231, in check_missing
+    self.assertEqual(res.status_code, 404)
+AssertionError: 500 != 404
+
+======================================================================
+FAIL: test_TC_25_unknown_url_has_correct_message (test_cases.TestInvalidOperations.test_TC_25_unknown_url_has_correct_message)
+TC-25: آدرس ناموجود پیام «صفحه پیدا نشد» می‌دهد، نه پیام وظیفه (EP)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/base/test_cases.py", line 257, in test_TC_25_unknown_url_has_correct_message
+    self.assertIn("صفحه‌ی موردنظر پیدا نشد", body)
+  File "/home/claude/work/base/test_cases.py", line 36, in assertIn
+    self.fail(f"{member!r} not found in page (page length {len(container)})")
+AssertionError: 'صفحه\u200cی موردنظر پیدا نشد' not found in page (page length 2724)
+
+======================================================================
+FAIL: test_TC_27_debug_mode_off_by_default (test_cases.TestInvalidOperations.test_TC_27_debug_mode_off_by_default)
+TC-27: اجرای مستقیم برنامه، حالت debug را به‌طور پیش‌فرض فعال نمی‌کند (EP)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/base/test_cases.py", line 279, in test_TC_27_debug_mode_off_by_default
+    self.assertFalse(launched_debug_flag())
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_TC_28_unexpected_error_shows_persian_page (test_cases.TestInvalidOperations.test_TC_28_unexpected_error_shows_persian_page)
+TC-28: خطای غیرمنتظره‌ی سرور، صفحه‌ی خطای فارسی نشان می‌دهد (EP)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/claude/work/base/test_cases.py", line 266, in test_TC_28_unexpected_error_shows_persian_page
+    self.assertIn('lang="fa"', body)
+  File "/home/claude/work/base/test_cases.py", line 36, in assertIn
+    self.fail(f"{member!r} not found in page (page length {len(container)})")
+AssertionError: 'lang="fa"' not found in page (page length 265)
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.357s
+
+FAILED (failures=5)

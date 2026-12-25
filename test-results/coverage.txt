@@ -1,0 +1,9 @@
+# Statement coverage of app.py, measured with a small stdlib-only script (sys.settrace). 'all' = test_app.py + test_cases.py
+
+[before the fixes - app.py with 116 statements]
+all: executable=116 covered=116 coverage=100.0% missed=[]
+
+[after the fixes - app.py with 129 statements]
+sprint2: executable=129 covered=123 coverage=95.3% missed=[60, 66, 77, 89, 101, 196]
+phase2: executable=129 covered=124 coverage=96.1% missed=[141, 142, 143, 144, 145]
+all: executable=129 covered=129 coverage=100.0% missed=[]

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}مدیریت وظایف{% endblock %}</title>
+  <style>
+    :root {
+      --paper: #f7f5ef;
+      --ink: #1d2433;
+      --muted: #6a7184;
+      --line: #d9d5c8;
+      --accent: #1f5c4d;
+      --danger: #a3341f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+      line-height: 1.8;
+    }
+    main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 1.6rem; margin: 0 0 24px; }
+    form.card { border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: 8px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input[type=text], textarea {
+      width: 100%;
+      font: inherit;
+      color: inherit;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+      margin-bottom: 14px;
+    }
+    input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    button, .btn {
+      font: inherit;
+      font-weight: 600;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 4px;
+      padding: 8px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-link {
+      background: none;
+      color: var(--accent);
+      padding: 0;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .btn-link.danger { color: var(--danger); }
+    .btn-secondary { background: none; color: var(--ink); border: 1px solid var(--line); }
+    .error { color: var(--danger); font-weight: 600; margin: 0 0 12px; }
+    .empty { color: var(--muted); padding: 28px 0; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .title { font-weight: 600; }
+    li.done .title { text-decoration: line-through; color: var(--muted); }
+    .desc { margin: 2px 0 0; color: var(--muted); }
+    .meta { font-size: .85rem; color: var(--muted); display: flex; gap: 16px; margin-top: 4px; }
+    .actions { display: flex; gap: 16px; align-items: center; margin-top: 8px; font-size: .9rem; }
+    .actions form { margin: 0; }
+    .badge { font-weight: 600; }
+    .badge.done { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

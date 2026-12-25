@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}ویرایش وظیفه{% endblock %}
+{% block content %}
+  <h1>ویرایش وظیفه</h1>
+
+  <form class="card" method="post" action="{{ url_for('edit', task_id=task['id']) }}">
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <label for="title">عنوان</label>
+    <input type="text" id="title" name="title" maxlength="100" value="{{ form.get('title', '') }}" required>
+    <label for="description">توضیحات (اختیاری)</label>
+    <textarea id="description" name="description" rows="3" maxlength="500">{{ form.get('description', '') }}</textarea>
+    <button type="submit">ذخیره‌ی تغییرات</button>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">انصراف</a>
+  </form>
+{% endblock %}

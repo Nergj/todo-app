@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>مدیریت وظایف</h1>
+
+  <form class="card" method="post" action="{{ url_for('add') }}">
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <label for="title">عنوان</label>
+    <input type="text" id="title" name="title" maxlength="100" value="{{ form.get('title', '') }}" required>
+    <label for="description">توضیحات (اختیاری)</label>
+    <textarea id="description" name="description" rows="3" maxlength="500">{{ form.get('description', '') }}</textarea>
+    <button type="submit">افزودن وظیفه</button>
+  </form>
+
+  {% if tasks %}
+  <ul>
+    {% for t in tasks %}
+    <li class="{{ 'done' if t['status'] == 'done' else '' }}">
+      <div class="title">{{ t['title'] }}</div>
+      {% if t['description'] %}<p class="desc">{{ t['description'] }}</p>{% endif %}
+      <div class="meta">
+        <span>شناسه: {{ t['id'] }}</span>
+        <span>وضعیت:
+          {% if t['status'] == 'done' %}<span class="badge done">انجام‌شده</span>{% else %}<span class="badge">انجام‌نشده</span>{% endif %}
+        </span>
+        <span dir="ltr">{{ t['created_at'] }}</span>
+      </div>
+      <div class="actions">
+        <form method="post" action="{{ url_for('toggle', task_id=t['id']) }}">
+          <button type="submit" class="btn-link">
+            {{ 'بازگردانی به انجام‌نشده' if t['status'] == 'done' else 'علامت‌گذاری به‌عنوان انجام‌شده' }}
+          </button>
+        </form>
+        <a class="btn-link" href="{{ url_for('edit', task_id=t['id']) }}">ویرایش</a>
+        <form method="post" action="{{ url_for('delete', task_id=t['id']) }}"
+              onsubmit="return confirm('این وظیفه برای همیشه حذف شود؟');">
+          <button type="submit" class="btn-link danger">حذف</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">هنوز وظیفه‌ای ثبت نشده است. عنوان یک وظیفه را بنویس و «افزودن وظیفه» را بزن.</p>
+  {% endif %}
+{% endblock %}
