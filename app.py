@@ -8,6 +8,8 @@ from flask import Flask, abort, g, redirect, render_template, request, url_for
 DB_PATH = os.environ.get("TODO_DB", os.path.join(os.path.dirname(__file__), "todo.db"))
 MAX_TITLE = 100
 MAX_DESCRIPTION = 500
+PRIORITIES = ("Low", "Medium", "High")
+DEFAULT_PRIORITY = "Medium"
 MAX_ID = 2 ** 63 - 1          # largest value an SQLite INTEGER column can hold
 TASK_NOT_FOUND = "task-not-found"
 
@@ -41,6 +43,13 @@ def init_db():
             )
             """
         )
+        # migration v1.0.0 -> v1.1.0: old tasks get the default priority
+        columns = [row[1] for row in db.execute("PRAGMA table_info(tasks)")]
+        if "priority" not in columns:
+            db.execute(
+                "ALTER TABLE tasks ADD COLUMN priority TEXT NOT NULL DEFAULT 'Medium' "
+                "CHECK (priority IN ('Low', 'Medium', 'High'))"
+            )
 
 
 def has_control_chars(text, allowed=""):
@@ -65,6 +74,12 @@ def validate(title, description):
     if has_control_chars(description, allowed="\n\r\t"):
         return title, description, "توضیحات نباید نویسه‌ی کنترلی غیرمجاز داشته باشد."
     return title, description, None
+
+
+def read_priority(default):
+    """Return the submitted priority, `default` if not sent, or None if invalid."""
+    value = request.form.get("priority", default)
+    return value if value in PRIORITIES else None
 
 
 def all_tasks():
@@ -113,20 +128,24 @@ def add():
     title, description, error = validate(
         request.form.get("title"), request.form.get("description")
     )
+    priority = read_priority(DEFAULT_PRIORITY)
+    if priority is None:
+        error = error or "اولویت انتخاب‌شده معتبر نیست."
     if error:
         return (
             render_template(
                 "index.html",
                 tasks=all_tasks(),
                 error=error,
-                form={"title": title, "description": description},
+                form={"title": title, "description": description, "priority": priority},
             ),
             400,
         )
     db = get_db()
     db.execute(
-        "INSERT INTO tasks (title, description, status, created_at) VALUES (?, ?, 'pending', ?)",
-        (title, description, datetime.now().strftime("%Y-%m-%d %H:%M")),
+        "INSERT INTO tasks (title, description, status, created_at, priority) "
+        "VALUES (?, ?, 'pending', ?, ?)",
+        (title, description, datetime.now().strftime("%Y-%m-%d %H:%M"), priority),
     )
     db.commit()
     return redirect(url_for("index"))
@@ -142,26 +161,33 @@ def edit(task_id):
             "edit.html",
             task=task,
             error=None,
-            form={"title": task["title"], "description": task["description"]},
+            form={
+                "title": task["title"],
+                "description": task["description"],
+                "priority": task["priority"],
+            },
         )
 
     title, description, error = validate(
         request.form.get("title"), request.form.get("description")
     )
+    priority = read_priority(task["priority"])
+    if priority is None:
+        error = error or "اولویت انتخاب‌شده معتبر نیست."
     if error:
         return (
             render_template(
                 "edit.html",
                 task=task,
                 error=error,
-                form={"title": title, "description": description},
+                form={"title": title, "description": description, "priority": priority},
             ),
             400,
         )
     db = get_db()
     db.execute(
-        "UPDATE tasks SET title = ?, description = ? WHERE id = ?",
-        (title, description, task_id),
+        "UPDATE tasks SET title = ?, description = ?, priority = ? WHERE id = ?",
+        (title, description, priority, task_id),
     )
     db.commit()
     return redirect(url_for("index"))
