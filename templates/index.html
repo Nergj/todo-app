@@ -8,6 +8,12 @@
     <input type="text" id="title" name="title" maxlength="100" value="{{ form.get('title', '') }}" required>
     <label for="description">توضیحات (اختیاری)</label>
     <textarea id="description" name="description" rows="3" maxlength="500">{{ form.get('description', '') }}</textarea>
+    <label for="priority">اولویت</label>
+    <select id="priority" name="priority">
+      {% for value, text in [('Low', 'کم'), ('Medium', 'متوسط'), ('High', 'زیاد')] %}
+      <option value="{{ value }}" {% if (form.get('priority') or 'Medium') == value %}selected{% endif %}>{{ text }}</option>
+      {% endfor %}
+    </select>
     <button type="submit">افزودن وظیفه</button>
   </form>
 
@@ -21,6 +27,9 @@
         <span>شناسه: {{ t['id'] }}</span>
         <span>وضعیت:
           {% if t['status'] == 'done' %}<span class="badge done">انجام‌شده</span>{% else %}<span class="badge">انجام‌نشده</span>{% endif %}
+        </span>
+        <span>اولویت:
+          <span class="badge priority-{{ t['priority']|lower }}">{{ {'Low': 'کم', 'Medium': 'متوسط', 'High': 'زیاد'}[t['priority']] }}</span>
         </span>
         <span dir="ltr">{{ t['created_at'] }}</span>
       </div>
