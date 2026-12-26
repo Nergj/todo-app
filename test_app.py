@@ -241,3 +241,57 @@ def test_form_maxlength_matches_server_limits(client):
         body = c.get(url).get_data(as_text=True)
         assert f'name="title" maxlength="{app_module.MAX_TITLE}"' in body
         assert f'maxlength="{app_module.MAX_DESCRIPTION}"' in body
+
+
+# ---------------- Phase 3: task priority ----------------
+
+@pytest.mark.parametrize("priority", ["Low", "Medium", "High"])
+def test_add_with_priority(client, priority):
+    c, app_module, _ = client
+    c.post("/add", data={"title": "کار", "priority": priority})
+    assert rows(app_module)[0]["priority"] == priority
+
+
+def test_default_priority_is_medium(client):
+    c, app_module, _ = client
+    add_task(c)
+    assert rows(app_module)[0]["priority"] == "Medium"
+
+
+def test_edit_priority(client):
+    c, app_module, _ = client
+    add_task(c)
+    c.post("/edit/1", data={"title": "کار", "priority": "High"})
+    assert rows(app_module)[0]["priority"] == "High"
+    body = c.get("/edit/1").get_data(as_text=True)
+    assert 'value="High" selected' in body
+
+
+def test_priority_shown_in_list(client):
+    c, _, _ = client
+    c.post("/add", data={"title": "کار", "priority": "High"})
+    assert "priority-high" in c.get("/").get_data(as_text=True)
+
+
+def test_invalid_priority_rejected(client):
+    c, app_module, _ = client
+    res = c.post("/add", data={"title": "کار", "priority": "Urgent"})
+    assert res.status_code == 400
+    assert len(rows(app_module)) == 0
+
+
+def test_old_tasks_get_medium_after_migration(client):
+    import sqlite3
+
+    _, app_module, path = client
+    with sqlite3.connect(path) as db:
+        db.execute("DROP TABLE tasks")
+        db.execute(
+            "CREATE TABLE tasks (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, "
+            "description TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'pending', "
+            "created_at TEXT NOT NULL)"
+        )
+        db.execute("INSERT INTO tasks (title, created_at) VALUES ('قدیمی', '2026-01-01 10:00')")
+    app_module.init_db()
+    r = rows(app_module)[0]
+    assert (r["title"], r["priority"]) == ("قدیمی", "Medium")
