@@ -1,0 +1,38 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ADMIN\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\projects\todo-app
+plugins: anyio-4.6.0
+collecting ... collected 29 items
+
+test_cases.py::TestCreateAndValidation::test_TC_01_create_task_with_title_and_description PASSED [  3%]
+test_cases.py::TestCreateAndValidation::test_TC_02_create_task_with_title_only PASSED [  6%]
+test_cases.py::TestCreateAndValidation::test_TC_03_title_length_1_accepted PASSED [ 10%]
+test_cases.py::TestCreateAndValidation::test_TC_04_title_length_100_accepted PASSED [ 13%]
+test_cases.py::TestCreateAndValidation::test_TC_05_title_length_101_rejected PASSED [ 17%]
+test_cases.py::TestCreateAndValidation::test_TC_06_empty_title_rejected PASSED [ 20%]
+test_cases.py::TestCreateAndValidation::test_TC_07_whitespace_only_title_rejected PASSED [ 24%]
+test_cases.py::TestCreateAndValidation::test_TC_08_symbols_only_title_rejected PASSED [ 27%]
+test_cases.py::TestCreateAndValidation::test_TC_09_description_length_500_accepted PASSED [ 31%]
+test_cases.py::TestCreateAndValidation::test_TC_10_description_length_501_rejected PASSED [ 34%]
+test_cases.py::TestCreateAndValidation::test_TC_24_html_and_sql_input_stored_as_plain_text PASSED [ 37%]
+test_cases.py::TestCreateAndValidation::test_TC_26_control_character_in_title_rejected PASSED [ 41%]
+test_cases.py::TestCreateAndValidation::test_TC_29_multiline_description_accepted PASSED [ 44%]
+test_cases.py::TestView::test_TC_11_view_empty_list PASSED               [ 48%]
+test_cases.py::TestView::test_TC_12_view_several_tasks_newest_first PASSED [ 51%]
+test_cases.py::TestEditToggleDelete::test_TC_13_edit_valid PASSED        [ 55%]
+test_cases.py::TestEditToggleDelete::test_TC_14_edit_with_empty_title_rejected PASSED [ 58%]
+test_cases.py::TestEditToggleDelete::test_TC_15_edit_title_length_101_rejected PASSED [ 62%]
+test_cases.py::TestEditToggleDelete::test_TC_16_toggle_pending_to_done PASSED [ 65%]
+test_cases.py::TestEditToggleDelete::test_TC_17_toggle_done_to_pending PASSED [ 68%]
+test_cases.py::TestEditToggleDelete::test_TC_18_delete_existing_task PASSED [ 72%]
+test_cases.py::TestEditToggleDelete::test_TC_20_delete_with_get_not_allowed PASSED [ 75%]
+test_cases.py::TestInvalidOperations::test_TC_19_operations_on_missing_task PASSED [ 79%]
+test_cases.py::TestInvalidOperations::test_TC_21_id_boundaries_zero_and_max PASSED [ 82%]
+test_cases.py::TestInvalidOperations::test_TC_22_id_beyond_database_range PASSED [ 86%]
+test_cases.py::TestInvalidOperations::test_TC_25_unknown_url_has_correct_message PASSED [ 89%]
+test_cases.py::TestInvalidOperations::test_TC_27_debug_mode_off_by_default PASSED [ 93%]
+test_cases.py::TestInvalidOperations::test_TC_28_unexpected_error_shows_persian_page PASSED [ 96%]
+test_cases.py::TestPersistence::test_TC_23_changes_survive_restart PASSED [100%]
+
+============================= 29 passed in 1.11s ==============================
